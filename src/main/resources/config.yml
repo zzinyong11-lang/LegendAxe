@@ -1,0 +1,116 @@
+# ============================================================
+#  LegendAxe 밸런스 설정
+#  - 게임 안에서:  /legendaxe set <경로> <값>   (바로 저장 + 적용)
+#  - 파일 수정 후: /legendaxe reload            (들고 있는 도끼도 자동 갱신)
+# ============================================================
+settings:
+  global-damage-multiplier: 1.0   # 모든 전설 도끼 최종 데미지 배율 (서버 전체 밸런스 다이얼)
+  pve-damage-multiplier: 1.0      # 몬스터/동물 대상 배율
+  pvp-damage-multiplier: 0.8      # 플레이어 대상 배율
+  max-damage-per-hit: 40.0        # 한 방 데미지 상한 (원킬 방지용 안전장치)
+  skill-hits-players: true        # 우클릭 스킬이 플레이어에게도 적용되는지
+  resource-pack:                  # 접속 시 리소스팩 자동 전송 (비워두면 사용 안 함)
+    url: ""
+    sha1: ""
+    force: false
+
+axes:
+  # 아이디는 영문 소문자_밑줄 권장. 리소스팩 모델 이름과 같아야 3D 모델이 적용돼요.
+  inferno_axe:
+    display-name: "&c&l화염의 도끼"
+    material: NETHERITE_AXE
+    model: inferno_axe
+    durability: 2031
+    attack-damage: 9.5            # 최종 공격력 (바닐라 네더라이트 도끼 = 10)
+    attack-speed: 1.0             # 공격 속도 (바닐라 네더라이트 도끼 = 1.0)
+    particle: FLAME
+    effects:
+      fire-ticks: 80              # 적중 시 점화 시간 (20틱 = 1초)
+      slow-amplifier: 0
+      slow-ticks: 0
+      freeze-ticks: 0
+      lifesteal: 0.0              # 가한 피해의 몇 %를 회복 (0.1 = 10%)
+      lightning-chance: 0.0       # 번개 확률 (0.2 = 20%)
+      lightning-bonus-damage: 0.0 # 번개 발동 시 추가 데미지
+      extra-knockback: 0.3
+    skill:
+      enabled: true
+      cooldown-seconds: 12.0
+      radius: 4.5
+      damage: 7.0
+      knockback: 1.1
+      food-cost: 2
+      durability-cost: 3
+      sound: "entity.blaze.shoot"
+    lore:
+      - "&7타오르는 불꽃이 깃든 전설의 도끼."
+      - ""
+      - "&e공격력 &f{damage}  &e공속 &f{speed}"
+      - "&6적중 시 점화 &7| &c우클릭: 화염 회전베기"
+      - "&8쿨타임 {cooldown}초 / 반경 {radius}칸"
+
+  frost_axe:
+    display-name: "&b&l서리의 도끼"
+    material: DIAMOND_AXE
+    model: frost_axe
+    durability: 1561
+    attack-damage: 8.5
+    attack-speed: 1.1
+    particle: SNOWFLAKE
+    effects:
+      fire-ticks: 0
+      slow-amplifier: 1
+      slow-ticks: 60
+      freeze-ticks: 120
+      lifesteal: 0.05
+      lightning-chance: 0.0
+      lightning-bonus-damage: 0.0
+      extra-knockback: 0.0
+    skill:
+      enabled: true
+      cooldown-seconds: 14.0
+      radius: 5.0
+      damage: 6.0
+      knockback: 0.6
+      food-cost: 2
+      durability-cost: 3
+      sound: "entity.player.hurt_freeze"
+    lore:
+      - "&7얼어붙은 숨결이 서린 도끼."
+      - ""
+      - "&e공격력 &f{damage}  &e공속 &f{speed}"
+      - "&b적중 시 감속/빙결 &7| 생명력 흡수 {lifesteal}%"
+      - "&8우클릭: 서리 회전베기 (쿨타임 {cooldown}초)"
+
+  thunder_axe:
+    display-name: "&e&l폭풍의 도끼"
+    material: NETHERITE_AXE
+    model: thunder_axe
+    durability: 1800
+    attack-damage: 8.0
+    attack-speed: 1.0
+    particle: ELECTRIC_SPARK
+    effects:
+      fire-ticks: 0
+      slow-amplifier: 0
+      slow-ticks: 0
+      freeze-ticks: 0
+      lifesteal: 0.0
+      lightning-chance: 0.2
+      lightning-bonus-damage: 5.0
+      extra-knockback: 0.5
+    skill:
+      enabled: true
+      cooldown-seconds: 16.0
+      radius: 6.0
+      damage: 9.0
+      knockback: 1.5
+      food-cost: 3
+      durability-cost: 4
+      sound: "item.trident.thunder"
+    lore:
+      - "&7번개를 부르는 폭풍의 도끼."
+      - ""
+      - "&e공격력 &f{damage}  &e공속 &f{speed}"
+      - "&e적중 시 번개 확률 &7| &d우클릭: 뇌전 회전베기"
+      - "&8쿨타임 {cooldown}초 / 반경 {radius}칸"

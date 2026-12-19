@@ -1,0 +1,17 @@
+name: LegendAxe
+version: 1.0.0
+main: com.legendaxe.LegendAxePlugin
+api-version: '1.21'
+description: 3D 전설 도끼 + 서버 밸런스 조절 플러그인
+commands:
+  legendaxe:
+    description: LegendAxe 관리 명령어
+    aliases: [laxe]
+    usage: /<command> <give|list|info|set|reload|refresh>
+permissions:
+  legendaxe.admin:
+    description: 도끼 지급, 밸런스 수정, 리로드
+    default: op
+  legendaxe.use:
+    description: 전설 도끼 사용 (스킬/효과)
+    default: true
